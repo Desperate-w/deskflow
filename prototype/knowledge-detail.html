@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品知识库 - FlowDesk AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','PingFang SC','Microsoft YaHei','sans-serif']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen font-sans antialiased">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-[240px] bg-gray-900 text-gray-300 flex flex-col flex-shrink-0 fixed inset-y-0 left-0 z-20">
+      <div class="h-14 flex items-center gap-2 px-5 border-b border-gray-800">
+        <div class="w-7 h-7 bg-blue-500 rounded-md flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        </div>
+        <span class="text-white font-semibold text-sm">FlowDesk AI</span>
+      </div>
+      <nav class="flex-1 py-4 space-y-1 px-3">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          概览
+        </a>
+        <a href="agents.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Agent管理
+        </a>
+        <a href="knowledge.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-white bg-blue-500/10 border-l-[3px] border-blue-500 text-sm font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          知识库
+        </a>
+        <a href="conversations.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          对话记录
+        </a>
+        <a href="workspace.html" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          客服工作台
+          <svg class="w-3 h-3 ml-auto opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </nav>
+      <div class="border-t border-gray-800 px-5 py-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-xs text-gray-300">A</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-white truncate">admin@company.com</p>
+            <button class="text-xs text-gray-500 hover:text-gray-300">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="flex-1 ml-[240px]">
+      <!-- Top bar -->
+      <header class="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-10">
+        <nav class="flex items-center gap-2 text-sm">
+          <a href="knowledge.html" class="text-gray-500 hover:text-gray-700">知识库管理</a>
+          <span class="text-gray-400 mx-1">></span>
+          <span class="text-gray-900 font-medium">产品知识库</span>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-xs text-gray-600 font-medium">A</div>
+        </div>
+      </header>
+
+      <!-- Content area -->
+      <div class="p-6">
+        <!-- Upload area -->
+        <div class="mb-6 border-2 border-dashed border-gray-300 rounded-lg py-12 text-center cursor-pointer transition-colors hover:border-blue-400 hover:bg-blue-50">
+          <div class="flex justify-center mb-3">
+            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+            </svg>
+          </div>
+          <p class="text-gray-700 font-medium mb-1">拖拽文件到此处，或 <span class="text-blue-500">点击上传</span></p>
+          <p class="text-sm text-gray-500">支持 PDF / TXT / Markdown，单文件 ≤ 20MB</p>
+        </div>
+
+        <!-- Document list table -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden mb-6">
+          <table class="w-full">
+            <thead class="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider px-6 py-4">文件名</th>
+                <th class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider px-6 py-4">格式</th>
+                <th class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider px-6 py-4">大小</th>
+                <th class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider px-6 py-4">切片数</th>
+                <th class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider px-6 py-4">状态</th>
+                <th class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider px-6 py-4">操作</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">产品手册.pdf</td>
+                <td class="px-6 py-4 text-sm text-gray-600">PDF</td>
+                <td class="px-6 py-4 text-sm text-gray-600">2.3MB</td>
+                <td class="px-6 py-4 text-sm text-gray-600">45</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>就绪
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <button class="text-gray-400 hover:text-red-500 p-1 rounded">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">价格说明.md</td>
+                <td class="px-6 py-4 text-sm text-gray-600">MD</td>
+                <td class="px-6 py-4 text-sm text-gray-600">12KB</td>
+                <td class="px-6 py-4 text-sm text-gray-600">3</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>就绪
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <button class="text-gray-400 hover:text-red-500 p-1 rounded">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">FAQ合集.txt</td>
+                <td class="px-6 py-4 text-sm text-gray-600">TXT</td>
+                <td class="px-6 py-4 text-sm text-gray-600">56KB</td>
+                <td class="px-6 py-4 text-sm text-gray-600">12</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>就绪
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <button class="text-gray-400 hover:text-red-500 p-1 rounded">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">新功能说明.pdf</td>
+                <td class="px-6 py-4 text-sm text-gray-600">PDF</td>
+                <td class="px-6 py-4 text-sm text-gray-600">1.1MB</td>
+                <td class="px-6 py-4 text-sm text-gray-600">--</td>
+                <td class="px-6 py-4">
+                  <div>
+                    <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 mb-2">
+                      <span class="text-amber-600">◐</span>处理中
+                    </span>
+                    <div class="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                      <div class="w-3/5 bg-blue-500 h-1.5 rounded-full"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4">
+                  <button class="text-gray-400 hover:text-red-500 p-1 rounded" disabled>
+                    <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">旧文档.pdf</td>
+                <td class="px-6 py-4 text-sm text-gray-600">PDF</td>
+                <td class="px-6 py-4 text-sm text-gray-600">800KB</td>
+                <td class="px-6 py-4 text-sm text-gray-600">--</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-700">
+                    <span class="text-red-500">✕</span>失败
+                  </span>
+                </td>
+                <td class="px-6 py-4 flex items-center gap-1">
+                  <button class="text-gray-400 hover:text-blue-500 p-1 rounded" title="重试">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  </button>
+                  <button class="text-gray-400 hover:text-red-500 p-1 rounded">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Expandable chunk preview section -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+          <button id="chunk-toggle" class="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-gray-50 transition-colors">
+            <h3 class="text-base font-semibold text-gray-900">📄 产品手册.pdf - 切片预览 (共45个)</h3>
+            <svg id="chunk-chevron" class="w-5 h-5 text-gray-500 transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="chunk-preview" class="border-t border-gray-200 p-6 space-y-3">
+            <div class="bg-gray-100 rounded-md p-3">
+              <p class="text-xs text-gray-500 mb-2">切片 #1</p>
+              <p class="text-sm text-gray-700">FlowDesk AI 是一款智能客服平台，帮助企业快速搭建高效的客户服务系统。产品支持多渠道接入，包括网页、微信、APP 等，并提供智能对话、知识库检索、工单管理等功能。</p>
+            </div>
+            <div class="bg-gray-100 rounded-md p-3">
+              <p class="text-xs text-gray-500 mb-2">切片 #2</p>
+              <p class="text-sm text-gray-700">平台采用大语言模型技术，能够理解用户意图并给出准确回答。管理员可通过知识库上传产品文档、FAQ 等资料，系统会自动进行切片和向量化，供 AI 检索使用。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('chunk-toggle').addEventListener('click', function() {
+      const preview = document.getElementById('chunk-preview');
+      const chevron = document.getElementById('chunk-chevron');
+      preview.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180', !preview.classList.contains('hidden'));
+    });
+  </script>
+</body>
+</html>

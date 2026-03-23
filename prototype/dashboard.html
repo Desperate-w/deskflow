@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>概览 - FlowDesk AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','PingFang SC','Microsoft YaHei','sans-serif']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen font-sans antialiased">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-[240px] bg-gray-900 text-gray-300 flex flex-col flex-shrink-0 fixed inset-y-0 left-0 z-20">
+      <div class="h-14 flex items-center gap-2 px-5 border-b border-gray-800">
+        <div class="w-7 h-7 bg-blue-500 rounded-md flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        </div>
+        <span class="text-white font-semibold text-sm">FlowDesk AI</span>
+      </div>
+      <nav class="flex-1 py-4 space-y-1 px-3">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-white bg-blue-500/10 border-l-[3px] border-blue-500 text-sm font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          概览
+        </a>
+        <a href="agents.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Agent 管理
+        </a>
+        <a href="knowledge.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          知识库
+        </a>
+        <a href="conversations.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          对话记录
+        </a>
+        <a href="workspace.html" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          客服工作台
+          <svg class="w-3 h-3 ml-auto opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </nav>
+      <div class="border-t border-gray-800 px-5 py-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-xs text-gray-300">A</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-white truncate">admin@company.com</p>
+            <button onclick="window.location.href='login.html'" class="text-xs text-gray-500 hover:text-gray-300">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-[240px]">
+      <!-- Top Bar -->
+      <header class="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-10">
+        <div class="text-sm text-gray-900 font-medium">概览</div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-xs text-gray-600 font-medium">A</div>
+          <span class="text-sm text-gray-700">Admin</span>
+        </div>
+      </header>
+
+      <div class="p-6 space-y-6">
+        <!-- Data Cards -->
+        <div class="grid grid-cols-4 gap-6">
+          <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
+            <p class="text-sm text-gray-500">总对话数</p>
+            <div class="flex items-end justify-between mt-1">
+              <span class="text-3xl font-bold text-gray-900">1,234</span>
+              <span class="text-xs text-green-600 font-medium flex items-center gap-0.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                12%
+              </span>
+            </div>
+            <p class="text-xs text-gray-400 mt-1">较昨日 +148</p>
+          </div>
+          <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
+            <p class="text-sm text-gray-500">AI 解决率</p>
+            <div class="flex items-end justify-between mt-1">
+              <span class="text-3xl font-bold text-gray-900">78%</span>
+              <span class="text-xs text-green-600 font-medium flex items-center gap-0.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                3%
+              </span>
+            </div>
+            <p class="text-xs text-gray-400 mt-1">较昨日 +2.1pp</p>
+          </div>
+          <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
+            <p class="text-sm text-gray-500">待处理</p>
+            <div class="flex items-end justify-between mt-1">
+              <span class="text-3xl font-bold text-gray-900">5</span>
+              <span class="text-xs text-red-500 font-medium flex items-center gap-0.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                2
+              </span>
+            </div>
+            <p class="text-xs text-gray-400 mt-1">当前队列</p>
+          </div>
+          <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
+            <p class="text-sm text-gray-500">今日新增</p>
+            <div class="flex items-end justify-between mt-1">
+              <span class="text-3xl font-bold text-gray-900">48</span>
+              <span class="text-xs text-green-600 font-medium flex items-center gap-0.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                8
+              </span>
+            </div>
+            <p class="text-xs text-gray-400 mt-1">较昨日 +8</p>
+          </div>
+        </div>
+
+        <!-- Quick Entry -->
+        <div>
+          <h2 class="text-base font-semibold text-gray-900 mb-4">快速入口</h2>
+          <div class="grid grid-cols-4 gap-4">
+            <a href="agent-edit.html" class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 hover:shadow-md hover:border-blue-200 transition-all flex flex-col items-center gap-3 group">
+              <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-blue-500 group-hover:bg-blue-100 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+              </div>
+              <span class="text-sm text-gray-700 font-medium">创建 Agent</span>
+            </a>
+            <a href="knowledge.html" class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 hover:shadow-md hover:border-blue-200 transition-all flex flex-col items-center gap-3 group">
+              <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center text-green-500 group-hover:bg-green-100 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </div>
+              <span class="text-sm text-gray-700 font-medium">新建知识库</span>
+            </a>
+            <a href="conversations.html" class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 hover:shadow-md hover:border-blue-200 transition-all flex flex-col items-center gap-3 group">
+              <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-500 group-hover:bg-purple-100 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              </div>
+              <span class="text-sm text-gray-700 font-medium">对话列表</span>
+            </a>
+            <a href="workspace.html" target="_blank" class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 hover:shadow-md hover:border-blue-200 transition-all flex flex-col items-center gap-3 group">
+              <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center text-amber-500 group-hover:bg-amber-100 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </div>
+              <span class="text-sm text-gray-700 font-medium">客服工作台</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Recent Conversations -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-semibold text-gray-900">最近对话</h2>
+            <a href="conversations.html" class="text-sm text-blue-500 hover:text-blue-600">查看全部 &rarr;</a>
+          </div>
+          <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+            <table class="w-full">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-200">
+                  <th class="text-left text-xs font-medium text-gray-500 px-4 py-3">访客</th>
+                  <th class="text-left text-xs font-medium text-gray-500 px-4 py-3">最后消息</th>
+                  <th class="text-left text-xs font-medium text-gray-500 px-4 py-3">Agent</th>
+                  <th class="text-left text-xs font-medium text-gray-500 px-4 py-3">状态</th>
+                  <th class="text-left text-xs font-medium text-gray-500 px-4 py-3">时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-gray-100 hover:bg-gray-50 cursor-pointer" onclick="window.location.href='conversation-detail.html'">
+                  <td class="px-4 py-3 text-sm text-gray-900 font-medium">#v8f3a</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 truncate max-w-[240px]">你们的产品怎么收费？</td>
+                  <td class="px-4 py-3 text-sm text-gray-600">智能客服</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>AI处理中</span></td>
+                  <td class="px-4 py-3 text-sm text-gray-400">2分钟前</td>
+                </tr>
+                <tr class="border-b border-gray-100 hover:bg-gray-50 cursor-pointer">
+                  <td class="px-4 py-3 text-sm text-gray-900 font-medium">#k2m9b</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 truncate max-w-[240px]">如何配置SSL证书？</td>
+                  <td class="px-4 py-3 text-sm text-gray-600">技术支持</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>待接入</span></td>
+                  <td class="px-4 py-3 text-sm text-gray-400">5分钟前</td>
+                </tr>
+                <tr class="border-b border-gray-100 hover:bg-gray-50 cursor-pointer">
+                  <td class="px-4 py-3 text-sm text-gray-900 font-medium">#p5x1c</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 truncate max-w-[240px]">退款流程是什么？</td>
+                  <td class="px-4 py-3 text-sm text-gray-600">智能客服</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-700"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>人工处理中</span></td>
+                  <td class="px-4 py-3 text-sm text-gray-400">1小时前</td>
+                </tr>
+                <tr class="border-b border-gray-100 hover:bg-gray-50 cursor-pointer">
+                  <td class="px-4 py-3 text-sm text-gray-900 font-medium">#m3n7d</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 truncate max-w-[240px]">API接口文档在哪里？</td>
+                  <td class="px-4 py-3 text-sm text-gray-600">技术支持</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-600"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>已结束</span></td>
+                  <td class="px-4 py-3 text-sm text-gray-400">2小时前</td>
+                </tr>
+                <tr class="hover:bg-gray-50 cursor-pointer">
+                  <td class="px-4 py-3 text-sm text-gray-900 font-medium">#q9w2e</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 truncate max-w-[240px]">你们支持哪些部署方式？</td>
+                  <td class="px-4 py-3 text-sm text-gray-600">智能客服</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-600"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>已结束</span></td>
+                  <td class="px-4 py-3 text-sm text-gray-400">3小时前</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(__NEW_LINE_5a8b7095f40798bd__ curl:*)",
+      "Bash(source:*)",
+      "Bash(lsof:*)"
+    ]
+  }
+}

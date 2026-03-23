@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>编辑 Agent - FlowDesk AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','PingFang SC','Microsoft YaHei','sans-serif'],mono:['JetBrains Mono','Fira Code','monospace']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen font-sans antialiased">
+  <div class="flex min-h-screen">
+    <!-- Sidebar (same structure) -->
+    <aside class="w-[240px] bg-gray-900 text-gray-300 flex flex-col flex-shrink-0 fixed inset-y-0 left-0 z-20">
+      <div class="h-14 flex items-center gap-2 px-5 border-b border-gray-800">
+        <div class="w-7 h-7 bg-blue-500 rounded-md flex items-center justify-center"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg></div>
+        <span class="text-white font-semibold text-sm">FlowDesk AI</span>
+      </div>
+      <nav class="flex-1 py-4 space-y-1 px-3">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>概览</a>
+        <a href="agents.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-white bg-blue-500/10 border-l-[3px] border-blue-500 text-sm font-medium"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Agent 管理</a>
+        <a href="knowledge.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>知识库</a>
+        <a href="conversations.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>对话记录</a>
+        <a href="workspace.html" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-800 text-sm border-l-[3px] border-transparent"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>客服工作台<svg class="w-3 h-3 ml-auto opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </nav>
+      <div class="border-t border-gray-800 px-5 py-4"><div class="flex items-center gap-3"><div class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-xs text-gray-300">A</div><div class="flex-1 min-w-0"><p class="text-sm text-white truncate">admin@company.com</p><button class="text-xs text-gray-500 hover:text-gray-300">退出登录</button></div></div></div>
+    </aside>
+
+    <main class="flex-1 ml-[240px]">
+      <header class="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-10">
+        <div class="flex items-center gap-2 text-sm">
+          <a href="agents.html" class="text-gray-500 hover:text-gray-700">Agent 管理</a>
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span class="text-gray-900 font-medium">编辑 Agent</span>
+        </div>
+        <div class="flex items-center gap-3"><div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-xs text-gray-600 font-medium">A</div><span class="text-sm text-gray-700">Admin</span></div>
+      </header>
+
+      <div class="p-6 max-w-[800px] space-y-6">
+        <!-- Basic Info -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="px-6 py-4 border-b border-gray-100"><h2 class="text-base font-semibold text-gray-900">基本信息</h2></div>
+          <div class="p-6 space-y-4">
+            <div class="space-y-2">
+              <label class="text-sm font-medium text-gray-900">Agent 名称 <span class="text-red-500">*</span></label>
+              <input type="text" value="智能客服 Agent" class="w-full h-10 px-3 rounded-md border border-gray-200 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+            </div>
+            <div class="space-y-2">
+              <label class="text-sm font-medium text-gray-900">欢迎语 <span class="text-red-500">*</span></label>
+              <input type="text" value="您好！我是AI客服助手，有什么可以帮您？" class="w-full h-10 px-3 rounded-md border border-gray-200 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt Config -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+            <h2 class="text-base font-semibold text-gray-900">Prompt 配置</h2>
+            <select class="text-sm border border-gray-200 rounded-md px-3 py-1.5 text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>选择模板...</option>
+              <option>通用客服模板</option>
+              <option>技术支持模板</option>
+              <option>电商客服模板</option>
+            </select>
+          </div>
+          <div class="p-6 space-y-2">
+            <label class="text-sm font-medium text-gray-900">System Prompt</label>
+            <textarea rows="12" class="w-full px-4 py-3 rounded-md bg-gray-900 text-green-400 font-mono text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">你是{{company_name}}的AI客服助手，名称为{{agent_name}}。
+
+## 角色定义
+你是一个专业、友善的客服人员，负责解答用户关于产品和服务的问题。
+
+## 回答规则
+1. 只根据提供的知识库内容回答，不要编造信息
+2. 如果知识库中没有相关内容，诚实告知用户并建议转人工
+3. 回答应该简洁明了，使用中文
+4. 对于技术问题，提供分步骤的解决方案
+
+## 格式要求
+- 使用 Markdown 格式输出
+- 重要信息使用加粗标记
+- 步骤类回答使用有序列表</textarea>
+            <p class="text-xs text-gray-400">支持 Markdown 格式，使用 {'{{'}}变量名{'}{}'} 定义模板变量</p>
+          </div>
+        </div>
+
+        <!-- Model Config -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="px-6 py-4 border-b border-gray-100"><h2 class="text-base font-semibold text-gray-900">模型配置</h2></div>
+          <div class="p-6 space-y-6">
+            <div class="space-y-2">
+              <label class="text-sm font-medium text-gray-900">模型选择</label>
+              <select class="w-full h-10 px-3 rounded-md border border-gray-200 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option selected>DeepSeek Chat</option>
+                <option>通义千问 Qwen-Plus</option>
+                <option>通义千问 Qwen-Turbo</option>
+              </select>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-sm font-medium text-gray-900">温度</label>
+                <span class="text-sm font-mono text-gray-600 bg-gray-100 px-2 py-0.5 rounded">0.7</span>
+              </div>
+              <input type="range" min="0" max="100" value="70" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="this.previousElementSibling.querySelector('span').textContent=( this.value/100).toFixed(1)">
+              <p class="text-xs text-gray-400">越低越稳定精确，越高越有创意发散</p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-sm font-medium text-gray-900">转人工阈值</label>
+                <span class="text-sm font-mono text-gray-600 bg-gray-100 px-2 py-0.5 rounded">0.5</span>
+              </div>
+              <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="this.previousElementSibling.querySelector('span').textContent=(this.value/100).toFixed(1)">
+              <p class="text-xs text-gray-400">AI 置信度低于此值时自动转人工客服</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs: Knowledge / Embed / Test -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="border-b border-gray-200">
+            <nav class="flex px-6 -mb-px">
+              <button onclick="switchTab('kb')" id="tab-kb" class="px-4 py-3 text-sm font-medium border-b-2 border-blue-500 text-blue-600">知识库</button>
+              <button onclick="switchTab('embed')" id="tab-embed" class="px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700">嵌入代码</button>
+              <button onclick="switchTab('test')" id="tab-test" class="px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700">测试对话</button>
+            </nav>
+          </div>
+
+          <!-- KB Tab -->
+          <div id="panel-kb" class="p-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-blue-200 transition-colors">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-blue-50 rounded-md flex items-center justify-center"><svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+                  <div><p class="text-sm font-medium text-gray-900">产品知识库</p><p class="text-xs text-gray-500">12 篇文档 · 234 个切片</p></div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>就绪</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-blue-200 transition-colors">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-blue-50 rounded-md flex items-center justify-center"><svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+                  <div><p class="text-sm font-medium text-gray-900">FAQ知识库</p><p class="text-xs text-gray-500">5 篇文档 · 42 个切片</p></div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>就绪</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embed Tab -->
+          <div id="panel-embed" class="p-6 hidden">
+            <p class="text-sm text-gray-600 mb-3">将以下代码复制到你的网站 <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">&lt;/body&gt;</code> 标签前：</p>
+            <div class="bg-gray-900 rounded-lg p-4 relative">
+              <pre class="text-sm text-green-400 font-mono overflow-x-auto">&lt;script
+  src="https://cdn.flowdesk.ai/widget.js"
+  data-agent-id="ag_abc123xyz"
+  async
+&gt;&lt;/script&gt;</pre>
+              <button onclick="copyCode()" class="absolute top-3 right-3 text-gray-400 hover:text-white p-1.5 rounded-md hover:bg-gray-700 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Test Tab -->
+          <div id="panel-test" class="p-6 hidden">
+            <div class="border border-gray-200 rounded-xl overflow-hidden max-w-[400px] mx-auto" style="height:480px">
+              <div class="bg-blue-500 text-white px-4 py-3 flex items-center justify-between">
+                <span class="text-sm font-medium">测试对话 - 智能客服 Agent</span>
+                <span class="text-xs bg-blue-400/50 px-2 py-0.5 rounded-full">调试模式</span>
+              </div>
+              <div class="bg-white p-4 space-y-4 overflow-y-auto" style="height:360px">
+                <div class="flex gap-2">
+                  <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0"><svg class="w-3 h-3 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+                  <div class="bg-gray-100 rounded-xl rounded-tl-sm px-3 py-2 max-w-[85%]">
+                    <p class="text-sm text-gray-900">您好！我是AI客服助手，有什么可以帮您？</p>
+                    <div class="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded-md">
+                      <p class="text-[10px] text-yellow-700 font-mono">检索: 无 | 置信度: -- | Token: 42</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex justify-end"><div class="bg-blue-500 text-white rounded-xl rounded-tr-sm px-3 py-2 max-w-[85%]"><p class="text-sm">你们的产品怎么收费？</p></div></div>
+                <div class="flex gap-2">
+                  <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0"><svg class="w-3 h-3 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+                  <div class="bg-gray-100 rounded-xl rounded-tl-sm px-3 py-2 max-w-[85%]">
+                    <p class="text-sm text-gray-900">我们提供三种套餐方案：<br>1. <strong>基础版</strong>：¥99/月<br>2. <strong>专业版</strong>：¥299/月<br>3. <strong>企业版</strong>：定制报价</p>
+                    <p class="text-xs text-blue-500 mt-2 flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>引用: 价格说明.md (92%)</p>
+                    <div class="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded-md">
+                      <p class="text-[10px] text-yellow-700 font-mono">检索: 3条 | 置信度: 0.89 | Token: 186</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="border-t border-gray-200 p-3 flex gap-2">
+                <input type="text" placeholder="输入测试消息..." class="flex-1 h-9 px-3 rounded-md border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <button class="h-9 px-4 bg-blue-500 text-white text-sm rounded-md hover:bg-blue-600">发送</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="flex items-center justify-end gap-3 pb-6">
+          <a href="agents.html" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-md hover:bg-gray-50 transition-colors">取消</a>
+          <button onclick="alert('Agent 保存成功！');window.location.href='agents.html'" class="px-6 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600 transition-colors">保存 Agent</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      ['kb','embed','test'].forEach(t => {
+        document.getElementById('tab-'+t).className = 'px-4 py-3 text-sm font-medium border-b-2 ' + (t===tab ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700');
+        document.getElementById('panel-'+t).className = t===tab ? 'p-6' : 'p-6 hidden';
+      });
+    }
+    function copyCode() { alert('嵌入代码已复制到剪贴板'); }
+  </script>
+</body>
+</html>
